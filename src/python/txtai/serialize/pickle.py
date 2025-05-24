@@ -8,6 +8,7 @@ import pickle
 import warnings
 
 from .base import Serialize
+import fickling
 
 # Logging configuration
 logger = logging.getLogger(__name__)
@@ -51,7 +52,7 @@ class Pickle(Serialize):
 
     def loadstream(self, stream):
         # Load pickled data from stream, if allowed
-        return pickle.load(stream) if self.allow() else None
+        return fickling.load(stream) if self.allow() else None
 
     def savestream(self, data, stream):
         # Save pickled data to stream, if allowed

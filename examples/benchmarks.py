@@ -27,6 +27,7 @@ from rank_bm25 import BM25Okapi
 from txtai.embeddings import Embeddings
 from txtai.pipeline import LLM, RAG, Tokenizer
 from txtai.scoring import ScoringFactory
+import fickling
 
 
 class Index:
@@ -285,7 +286,7 @@ class RankBM25(Index):
         output = os.path.join(self.output, "rank")
         if os.path.exists(output) and not self.refresh:
             with open(output, "rb") as f:
-                ids, model = pickle.load(f)
+                ids, model = fickling.load(f)
         else:
             # Tokenize data
             tokenizer, data = Tokenizer(), []
