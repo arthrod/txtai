@@ -6,6 +6,7 @@ import os
 import re
 
 from subprocess import Popen
+from security import safe_command
 
 # Conditional import
 try:
@@ -83,7 +84,7 @@ class Tika:
         # pylint: disable=R1732,W0702,W1514
         # Check if Java binary is available on path
         try:
-            _ = Popen(path, stdout=open(os.devnull, "w"), stderr=open(os.devnull, "w"))
+            _ = safe_command.run(Popen, path, stdout=open(os.devnull, "w"), stderr=open(os.devnull, "w"))
         except:
             return False
 
